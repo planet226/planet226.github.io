@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>No Gravity</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <img class="logo" src="logo.png" alt="No Gravity logo">
+    <h1>No Gravity</h1>
+  </header>
+
+  <main>
+    <!-- HOME: all questions -->
+    <section id="home">
+      <input id="search" class="glass" type="search" placeholder="Search questions" autocomplete="off">
+      <div id="list"></div>
+      <button id="newQ" class="fab glass" aria-label="New question">+</button>
+    </section>
+
+    <!-- THREAD: one answer at a time -->
+    <section id="thread" hidden>
+      <p id="context"></p>
+
+      <article id="card" class="glass">
+        <p id="cardText"></p>
+        <div id="cardMeta">
+          <button id="like" class="chip" aria-label="Like"><span class="heart">♥</span> <span id="likeN">0</span></button>
+          <span id="ideasN"></span>
+          <span id="pos"></span>
+        </div>
+      </article>
+
+      <button id="back" class="ctl left" aria-label="Back">
+        <span class="circle">‹</span><span class="label">Back</span>
+      </button>
+
+      <div class="ctl-col right">
+        <button id="deeper" class="ctl" aria-label="Deeper">
+          <span class="circle">›</span><span class="label">Deeper</span>
+        </button>
+        <button id="idea" class="ctl" aria-label="Add my idea">
+          <span class="circle">+</span><span class="label">My idea</span>
+        </button>
+      </div>
+
+      <div class="bottom">
+        <button id="next" class="ctl" aria-label="Next answer">
+          <span class="circle">⌄</span><span class="label">Next</span>
+        </button>
+        <button id="addAns" class="ctl" aria-label="Add answer">
+          <span class="circle">+</span><span class="label">Add answer</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Write window -->
+  <div id="overlay" hidden>
+    <div id="composer" class="glass" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+      <h2 id="composerTitle">New question</h2>
+      <textarea id="field" maxlength="226" rows="5" placeholder="Write here…"></textarea>
+      <div class="row">
+        <span id="count">0 / 226</span>
+        <div class="actions">
+          <button id="cancel" class="chip">Cancel</button>
+          <button id="send" class="chip solid" disabled>Post</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+    if (!window.supabase) {
+      document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>');
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
